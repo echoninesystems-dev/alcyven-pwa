@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    @apply bg-bg text-textBase font-sans;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #111118; }
+  ::-webkit-scrollbar-thumb { background: #4a4a6a; border-radius: 9999px; }
+
+  a { @apply text-teal hover:text-opacity-80 transition-colors; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-teal text-bg font-semibold px-6 py-3 rounded-lg text-sm tracking-wide
+           hover:opacity-90 active:scale-[0.98] transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply border border-border text-textBase font-medium px-6 py-3 rounded-lg text-sm
+           hover:border-teal hover:text-teal transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-textSub text-sm hover:text-textBase transition-colors duration-150;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-xl p-5;
+  }
+
+  .input-field {
+    @apply bg-surface border border-border rounded-lg px-4 py-3 text-textBase text-sm
+           placeholder:text-muted focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal
+           transition-colors duration-150 w-full;
+  }
+
+  .label-text {
+    @apply text-textSub text-xs font-medium uppercase tracking-widest mb-1.5 block;
+  }
+}
